@@ -1,0 +1,94 @@
+/* NG Christmas 2026 — lightweight, homepage only. No external assets. */
+html.ng-xmas .site-header .header-inner::before{border-color:rgba(240,194,108,.45);box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 1px rgba(208,157,65,.16)}
+html.ng-xmas .site-header .brand{position:relative}
+html.ng-xmas .site-header .brand::after{content:"";position:absolute;top:-5px;right:-7px;width:19px;height:13px;background:#bf2738;border-radius:15px 15px 2px 2px;transform:rotate(22deg);box-shadow:0 4px 0 #fff7e9;pointer-events:none}
+html.ng-xmas #home{isolation:isolate}
+html.ng-xmas #home .hero-content{position:relative;z-index:3}
+html.ng-xmas #home .hero-overlay{z-index:1}
+html.ng-xmas #home::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,rgba(8,44,35,.42),rgba(14,31,35,.08) 74%),linear-gradient(0deg,rgba(13,55,43,.22),transparent 40%)}
+.ng-xmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.ng-xmas-flake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:ng-xmas-fall var(--d) linear infinite;animation-delay:var(--delay);will-change:transform}
+@keyframes ng-xmas-fall{to{transform:translate3d(18px,105vh,0)}}
+.ng-xmas-greeting{display:inline-flex;align-items:center;gap:8px;margin:8px 0 18px;padding:9px 15px;border:1px solid rgba(242,208,149,.65);border-radius:50px;background:rgba(7,40,34,.70);color:#ffe5ae;font:700 12px/1.5 Montserrat,Prompt,sans-serif;letter-spacing:.06em;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.ng-xmas-greeting::before{content:"✦";font-size:16px;color:#f3c76a}
+.ng-xmas-greeting::after{content:"✦";font-size:16px;color:#f3c76a}
+html.ng-xmas #home .hero-title span{color:#ffd583}
+.ng-xmas-wish{margin:12px 0 0;color:#fff0d0;font:500 14px/1.7 Prompt,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ng-xmas-lights{position:absolute;top:0;left:0;right:0;height:38px;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(245,215,153,.45) 27px 28px,transparent 28px 56px);mask-image:linear-gradient(to bottom,#000,transparent)}
+.ng-xmas-footer{margin-top:10px;color:#f4d6a2;font:700 12px/1.65 Montserrat,Prompt,sans-serif;letter-spacing:.06em}
+@media(max-width:900px){.ng-xmas-greeting{font-size:10px;letter-spacing:0;padding:7px 10px;margin:6px 0 10px}.ng-xmas-wish{font-size:12px}.ng-xmas-lights{height:20px}.ng-xmas-snow{display:none}html.ng-xmas .site-header .brand::after{width:14px;height:10px;right:-4px}}
+@media(prefers-reduced-motion:reduce){.ng-xmas-flake{animation:none;display:none}}
+
+/* V2: ornaments and interactive snow on the navigation banner */
+.ng-xmas-lights{height:30px;mask-image:none;background:none;top:0;z-index:4}
+.ng-xmas-lights svg{width:100%;height:100%;display:block}
+html.ng-xmas .site-header .brand::after{width:34px;height:28px;top:-12px;right:-12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath fill='%23cf2539' d='M4 26Q5 0 26 4Q39 5 38 23L30 17L33 29Z'/%3E%3Cpath fill='%23fff8ec' d='M3 24Q18 20 34 26L35 33Q18 28 3 32Z'/%3E%3Ccircle cx='38' cy='23' r='5' fill='white'/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none;border-radius:0;transform:rotate(12deg)}
+.ng-xmas-greeting{background:linear-gradient(110deg,#183f31,#782333);border-color:#f3d18b}
+.ng-xmas-wish{margin:6px 0 14px}
+.ng-xmas-corner{position:absolute;top:30px;width:min(19vw,230px);height:auto;z-index:2;pointer-events:none;opacity:.94}
+.ng-xmas-corner.left{left:0}.ng-xmas-corner.right{right:0;transform:scaleX(-1)}
+.ng-xmas-gifts{position:absolute;right:3%;bottom:5%;width:min(13vw,160px);z-index:2;pointer-events:none}
+.ng-xmas-bank{position:absolute;inset:auto 0 -2px;height:32px;z-index:5;pointer-events:none;display:flex;align-items:flex-end;overflow:visible}
+.ng-xmas-bank button{appearance:none;flex:1;min-width:0;height:30px;position:relative;border:0;padding:0;background:none;pointer-events:auto;cursor:grab;touch-action:pan-y}
+.ng-xmas-bank button::before{content:"";position:absolute;inset:auto -2px 0;height:var(--snow,0px);background:linear-gradient(#fff,#dcecf6);border-radius:65% 85% 15% 10%;box-shadow:0 -2px 4px #fff5;transition:height .65s ease}
+.ng-xmas-bank button:focus-visible{outline:2px solid #eac16a}
+.ng-xmas-chip{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;pointer-events:none;animation:ng-xmas-chip .65s ease-out forwards}
+@keyframes ng-xmas-chip{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+@media(max-width:900px){.ng-xmas-corner{width:85px;top:20px}.ng-xmas-gifts{display:none}.ng-xmas-bank{height:18px}.ng-xmas-bank button{height:18px}.ng-xmas-lights{height:20px}}
+@media(prefers-reduced-motion:reduce){.ng-xmas-bank button::before{transition:none}.ng-xmas-chip{display:none}}
+
+/* Luxury photographic overlays, active only during the existing seasonal switch. */
+html.ng-xmas .site-header .brand::after{background:url('../assets/christmas/hat.webp') center/contain no-repeat;width:49px;height:39px;top:-17px;right:-15px;transform:rotate(8deg)}
+html.ng-xmas .ng-xmas-corner{width:clamp(120px,18vw,280px);height:clamp(85px,12.5vw,194px);top:0;background:url('../assets/christmas/garland.webp') left top/contain no-repeat;z-index:4;opacity:1}
+.ng-xmas-corner>* ,.ng-xmas-gifts>*{display:none}
+html.ng-xmas .ng-xmas-gifts{width:clamp(180px,26vw,410px);height:clamp(160px,23vw,360px);right:1%;bottom:0;background:url('../assets/christmas/tree.webp') right bottom/contain no-repeat;z-index:2}
+html.ng-xmas .ng-xmas-bank{inset:-24px 0 auto;height:26px;align-items:flex-end}
+html.ng-xmas .ng-xmas-bank button::before{background:url('../assets/christmas/snow.webp') center bottom/100% 100% no-repeat;box-shadow:none;border-radius:0}
+html.ng-xmas #home::before{content:'';position:absolute;bottom:0;left:0;right:0;height:clamp(25px,5vw,72px);background:url('../assets/christmas/snow.webp') center bottom/auto 100% repeat-x;z-index:2;pointer-events:none}
+html.ng-xmas .ng-xmas-greeting{background:rgba(25,23,18,.85);border-color:#eac77b;box-shadow:0 0 12px #d4a24b33}
+html.ng-xmas .ng-xmas-flake{box-shadow:0 0 4px #fff8}
+@media(max-width:900px){html.ng-xmas .ng-xmas-gifts{display:none}html.ng-xmas .ng-xmas-corner{width:100px;height:70px}html.ng-xmas .site-header .brand::after{width:30px;height:25px;top:-10px;right:-8px}html.ng-xmas .ng-xmas-bank{top:-14px;height:16px}html.ng-xmas #home::before{height:22px}}
+
+/* V3.1: continuous ground snow, no repeated bitmap. Crop stray artwork edges. */
+html.ng-xmas #home::before{display:none}
+html.ng-xmas .ng-xmas-corner{clip-path:polygon(0 0,100% 0,100% 53%,45% 53%,45% 100%,0 100%)}
+html.ng-xmas .ng-xmas-gifts{clip-path:polygon(42% 0,100% 0,100% 100%,0 100%,0 58%,42% 58%);bottom:9px;z-index:3}
+html.ng-xmas .ng-xmas-lights ellipse{filter:drop-shadow(0 0 2px #ffdb88)}
+html.ng-xmas .ng-xmas-bank{inset:auto 0 0;height:64px;z-index:2;display:block;overflow:hidden;pointer-events:auto;cursor:grab;touch-action:pan-y}
+.ng-xmas-bank svg{display:block;width:100%;height:100%;pointer-events:none}
+.ng-xmas-bank:focus-visible{outline:2px solid #eac16a;outline-offset:-2px}
+@media(max-width:900px){html.ng-xmas .ng-xmas-bank{inset:auto 0 0;height:24px}}
+
+/* V3.2: preserve the tree silhouette and reveal the snow above the hero overlay. */
+html.ng-xmas .ng-xmas-gifts{clip-path:polygon(0 22%,18% 22%,30% 15%,42% 0,100% 0,100% 100%,0 100%);bottom:0;z-index:4}
+html.ng-xmas .ng-xmas-bank{z-index:3;height:58px;bottom:0}
+@media(max-width:900px){html.ng-xmas .ng-xmas-bank{height:24px}}
+
+/* V4 Luxury Christmas Tree */
+html.ng-xmas .ng-xmas-gifts {
+  clip-path: none;
+  width: min(34vw, 540px);
+  height: 55%;
+  right: 1%;
+  bottom: 0;
+  background-position: right bottom;
+  background-size: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+html.ng-xmas .ng-xmas-bank {
+  bottom: 0;
+  z-index: 3;
+}
+@media(max-width:900px) {
+  html.ng-xmas .ng-xmas-gifts {
+    width: 24vw;
+    height: 25%;
+    display: block;
+  }
+}
+@media(max-width:600px) {
+  html.ng-xmas .ng-xmas-gifts {
+    display: none;
+  }
+}
