@@ -58,3 +58,8 @@ html.ng-xmas .ng-xmas-bank{inset:auto 0 0;height:64px;z-index:2;display:block;ov
 .ng-xmas-bank svg{display:block;width:100%;height:100%;pointer-events:none}
 .ng-xmas-bank:focus-visible{outline:2px solid #eac16a;outline-offset:-2px}
 @media(max-width:900px){html.ng-xmas .ng-xmas-bank{inset:auto 0 0;height:24px}}
+
+/* V3.2: preserve the tree silhouette and reveal the snow above the hero overlay. */
+html.ng-xmas .ng-xmas-gifts{clip-path:polygon(0 22%,18% 22%,30% 15%,42% 0,100% 0,100% 100%,0 100%);bottom:0;z-index:4}
+html.ng-xmas .ng-xmas-bank{z-index:3;height:58px;bottom:0}
+@media(max-width:900px){html.ng-xmas .ng-xmas-bank{height:24px}}
