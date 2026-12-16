@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/global.css?v=20261125-2">
-<link rel="stylesheet" href="css/christmas-2026.css?v=3.1">
+<link rel="stylesheet" href="css/christmas-2026.css?v=3.2">
   <title>รับจัด Team Building และ Sport Day องค์กร | NG Thailand</title>
 
   <meta
@@ -1757,6 +1757,6 @@ html{scroll-padding-top:112px}
 (()=>{const key='ng-cookie-consent-v1',banner=document.getElementById('ng-consent'),options=document.getElementById('ng-consent-options'),analytics=document.getElementById('ngc-analytics'),marketing=document.getElementById('ngc-marketing'),custom=banner.querySelector('[data-choice="custom"]'),settings=document.getElementById('ng-cookie-settings');let choice=null;try{const v=JSON.parse(localStorage.getItem(key));if(v&&typeof v.analytics==='boolean'&&typeof v.marketing==='boolean'&&Date.now()-v.time<180*86400000)choice=v;}catch(e){}function apply(){window.ngCookieConsent=choice||{analytics:false,marketing:false};window.dispatchEvent(new CustomEvent('ng:consent',{detail:window.ngCookieConsent}));}function open(){analytics.checked=!!choice?.analytics;marketing.checked=!!choice?.marketing;banner.hidden=false;options.hidden=true;custom.setAttribute('aria-expanded','false');}function save(a,m){choice={analytics:a,marketing:m,time:Date.now()};try{localStorage.setItem(key,JSON.stringify(choice));}catch(e){}banner.hidden=true;apply();}banner.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(!b)return;switch(b.dataset.choice){case'all':save(true,true);break;case'reject':save(false,false);break;case'custom':options.hidden=!options.hidden;custom.setAttribute('aria-expanded',String(!options.hidden));break;case'save':save(analytics.checked,marketing.checked);break;}});settings.addEventListener('click',()=>{open();options.hidden=false;custom.setAttribute('aria-expanded','true');custom.focus();});apply();if(!choice)open();})();
 </script>
 
-<script defer src="js/christmas-2026.js?v=3.1"></script>
+<script defer src="js/christmas-2026.js?v=3.2"></script>
 </body>
 </html>
