@@ -23,16 +23,16 @@ ornament('ng-xmas-gifts','<path d="M95 3L53 75H75L42 105H145L114 75H135Z" fill="
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small=window.matchMedia&&window.matchMedia('(max-width: 900px)').matches;
 if(!reduce&&!small){const snow=document.createElement('div');snow.className='ng-xmas-snow';snow.setAttribute('aria-hidden','true');let seed=2026;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);for(let i=0;i<12;i++){const dot=document.createElement('i');dot.className='ng-xmas-flake';dot.style.setProperty('--x',(rnd()*100).toFixed(1)+'%');dot.style.setProperty('--s',(2+rnd()*3).toFixed(1)+'px');dot.style.setProperty('--o',(0.2+rnd()*0.38).toFixed(2));dot.style.setProperty('--d',(12+rnd()*15).toFixed(1)+'s');dot.style.setProperty('--delay',(-rnd()*27).toFixed(1)+'s');snow.append(dot)}hero.append(snow)}
-const header=document.querySelector('.site-header .header-inner');
-if(header){const bank=document.createElement('div');bank.className='ng-xmas-bank';bank.setAttribute('aria-label','Interactive Christmas snow');
-const compact=window.matchMedia('(max-width: 900px)').matches;const max=compact?12:23;const count=compact?12:24;const cells=[];let visible=true;let chips=0;
-for(let i=0;i<count;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Clear snow section '+(i+1));b.tabIndex=i===0?0:-1;let h=2;let last=0;const paint=()=>b.style.setProperty('--snow',h+'px');paint();
-const clear=()=>{if(Date.now()-last<350||h<3)return;last=Date.now();h=0;paint();if(!reduce&&chips<24){for(let k=0;k<3;k++){const p=document.createElement('i');p.className='ng-xmas-chip';p.style.left=(25+k*25)+'%';p.style.bottom='5px';p.style.setProperty('--dx',((k-1)*25)+'px');p.style.setProperty('--dy',(-20-k*8)+'px');b.append(p);chips++;setTimeout(()=>{p.remove();chips--},750)}}};
-b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')clear()});b.addEventListener('click',()=>{if(i===0&&document.activeElement===b){cells.forEach(c=>c.clear())}else clear()});cells.push({clear,grow:()=>{h=Math.min(max,h+1+Math.random()*1.4);paint()}});bank.append(b)}
-header.append(bank);if(getComputedStyle(header).position==='static')header.style.position='relative';
-if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;hero.querySelectorAll('.ng-xmas-flake').forEach(f=>f.style.animationPlayState=visible?'running':'paused')}).observe(hero)}
-setInterval(()=>{if(document.hidden||!visible)return;for(let i=0;i<3;i++)cells[Math.floor(Math.random()*count)].grow()},800);
-}
+const bank=document.createElement('div');bank.className='ng-xmas-bank';bank.tabIndex=0;bank.setAttribute('role','button');bank.setAttribute('aria-label','ปัดหิมะออก / Clear snow');
+bank.innerHTML='<svg viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngSnowGround" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#edf5fc"/><stop offset="1" stop-color="#b9cedf"/></linearGradient></defs><path fill="url(#ngSnowGround)"/><path fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.4"/></svg>';
+hero.append(bank);
+const paths=bank.querySelectorAll('path'),count=41,heights=Array.from({length:count},(_,i)=>5+3*Math.sin(i*.71)+2*Math.cos(i*.29));let visible=true;
+function draw(){const pts=heights.map((v,i)=>[i*1200/(count-1),64-v]);let d='M0 '+pts[0][1];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(a[0]+b[0])/2;d+=' C'+m+' '+a[1]+' '+m+' '+b[1]+' '+b[0]+' '+b[1]}paths[0].setAttribute('d',d+' L1200 64 L0 64 Z');paths[1].setAttribute('d',d)}
+function clearAt(e){const r=bank.getBoundingClientRect(),i=Math.round((e.clientX-r.left)/r.width*(count-1));for(let k=Math.max(0,i-2);k<=Math.min(count-1,i+2);k++)heights[k]=Math.min(heights[k],2+Math.abs(k-i)*2);draw()}
+bank.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)clearAt(e)});bank.addEventListener('pointerdown',clearAt);bank.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();heights.fill(2);draw()}});
+draw();
+if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;hero.querySelectorAll('.ng-xmas-flake').forEach(f=>f.style.animationPlayState=visible?'running':'paused')}).observe(hero);
+setInterval(()=>{if(document.hidden||!visible||reduce)return;for(let i=0;i<count;i++){const cap=30+9*Math.sin(i*.47)+7*Math.cos(i*.19);heights[i]=Math.min(cap,heights[i]+.45+Math.random()*.65)}draw()},850);
 const footer=document.querySelector('.site-footer .footer-brand');if(footer){const p=document.createElement('p');p.className='ng-xmas-footer';p.textContent='SEASON\'S GREETINGS · BEST WISHES FOR 2027';footer.append(p)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
