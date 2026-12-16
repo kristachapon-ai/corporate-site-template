@@ -36,3 +36,15 @@ html.ng-xmas .site-header .brand::after{width:34px;height:28px;top:-12px;right:-
 @keyframes ng-xmas-chip{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 @media(max-width:900px){.ng-xmas-corner{width:85px;top:20px}.ng-xmas-gifts{display:none}.ng-xmas-bank{height:18px}.ng-xmas-bank button{height:18px}.ng-xmas-lights{height:20px}}
 @media(prefers-reduced-motion:reduce){.ng-xmas-bank button::before{transition:none}.ng-xmas-chip{display:none}}
+
+/* Luxury photographic overlays, active only during the existing seasonal switch. */
+html.ng-xmas .site-header .brand::after{background:url('../assets/christmas/hat.webp') center/contain no-repeat;width:49px;height:39px;top:-17px;right:-15px;transform:rotate(8deg)}
+html.ng-xmas .ng-xmas-corner{width:clamp(120px,18vw,280px);height:clamp(85px,12.5vw,194px);top:0;background:url('../assets/christmas/garland.webp') left top/contain no-repeat;z-index:4;opacity:1}
+.ng-xmas-corner>* ,.ng-xmas-gifts>*{display:none}
+html.ng-xmas .ng-xmas-gifts{width:clamp(180px,26vw,410px);height:clamp(160px,23vw,360px);right:1%;bottom:0;background:url('../assets/christmas/tree.webp') right bottom/contain no-repeat;z-index:2}
+html.ng-xmas .ng-xmas-bank{inset:-24px 0 auto;height:26px;align-items:flex-end}
+html.ng-xmas .ng-xmas-bank button::before{background:url('../assets/christmas/snow.webp') center bottom/100% 100% no-repeat;box-shadow:none;border-radius:0}
+html.ng-xmas #home::before{content:'';position:absolute;bottom:0;left:0;right:0;height:clamp(25px,5vw,72px);background:url('../assets/christmas/snow.webp') center bottom/auto 100% repeat-x;z-index:2;pointer-events:none}
+html.ng-xmas .ng-xmas-greeting{background:rgba(25,23,18,.85);border-color:#eac77b;box-shadow:0 0 12px #d4a24b33}
+html.ng-xmas .ng-xmas-flake{box-shadow:0 0 4px #fff8}
+@media(max-width:900px){html.ng-xmas .ng-xmas-gifts{display:none}html.ng-xmas .ng-xmas-corner{width:100px;height:70px}html.ng-xmas .site-header .brand::after{width:30px;height:25px;top:-10px;right:-8px}html.ng-xmas .ng-xmas-bank{top:-14px;height:16px}html.ng-xmas #home::before{height:22px}}

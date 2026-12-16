@@ -14,7 +14,7 @@ const lights=document.createElement('div');lights.className='ng-xmas-lights';lig
 const bulbs=Array.from({length:32},(_,i)=>{const x=i*32+16,y=12+5*Math.sin(i*Math.PI/4);return '<path d="M'+x+' '+(y-4)+'v5" stroke="#a18a53"/><ellipse cx="'+x+'" cy="'+(y+5)+'" rx="3" ry="5" fill="'+['#ffd77c','#e75c59','#8bd3a3','#fff1c9'][i%4]+'"/>'}).join('');
 lights.innerHTML='<svg viewBox="0 0 1024 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 Q64 24 128 5 T256 5 T384 5 T512 5 T640 5 T768 5 T896 5 T1024 5" fill="none" stroke="#8d8254" stroke-width="1.5"/>'+bulbs+'</svg>';
 const ns='http://www.w3.org/2000/svg';
-function ornament(cls,markup,view){const el=document.createElementNS(ns,'svg');el.setAttribute('class',cls);el.setAttribute('viewBox',view);el.setAttribute('aria-hidden','true');el.innerHTML=markup;hero.append(el)}
+function ornament(cls,markup,view){const el=document.createElement('div');el.className=cls;el.setAttribute('aria-hidden','true');hero.append(el)}
 const pine=Array.from({length:11},(_,i)=>{const x=i*19,y=8+i*3;return '<g transform="translate('+x+' '+y+') rotate('+(-25+i*4)+')"><path d="M0 0L-13 48L0 37L12 48Z" fill="'+['#174e39','#28704b','#397b53'][i%3]+'"/><path d="M0 0V43" stroke="#71936a" stroke-width="1"/></g>'}).join('');
 const corner=pine+'<path d="M42 18v40M103 22v28M157 29v44" stroke="#eac477"/><circle cx="42" cy="66" r="12" fill="#c93443"/><circle cx="103" cy="58" r="10" fill="#eac477"/><circle cx="157" cy="81" r="13" fill="#b72d3b"/><path d="M35 60l5-3M150 75l5-3" stroke="#fff" opacity=".7"/>';
 ornament('ng-xmas-corner left',corner,'0 0 230 100');ornament('ng-xmas-corner right',corner,'0 0 230 100');
