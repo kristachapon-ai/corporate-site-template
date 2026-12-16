@@ -1,0 +1,20 @@
+/* NG Christmas 2026 — lightweight, homepage only. No external assets. */
+html.ng-xmas .site-header .header-inner::before{border-color:rgba(240,194,108,.45);box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 1px rgba(208,157,65,.16)}
+html.ng-xmas .site-header .brand{position:relative}
+html.ng-xmas .site-header .brand::after{content:"";position:absolute;top:-5px;right:-7px;width:19px;height:13px;background:#bf2738;border-radius:15px 15px 2px 2px;transform:rotate(22deg);box-shadow:0 4px 0 #fff7e9;pointer-events:none}
+html.ng-xmas #home{isolation:isolate}
+html.ng-xmas #home .hero-content{position:relative;z-index:3}
+html.ng-xmas #home .hero-overlay{z-index:1}
+html.ng-xmas #home::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,rgba(8,44,35,.42),rgba(14,31,35,.08) 74%),linear-gradient(0deg,rgba(13,55,43,.22),transparent 40%)}
+.ng-xmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.ng-xmas-flake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:ng-xmas-fall var(--d) linear infinite;animation-delay:var(--delay);will-change:transform}
+@keyframes ng-xmas-fall{to{transform:translate3d(18px,105vh,0)}}
+.ng-xmas-greeting{display:inline-flex;align-items:center;gap:8px;margin:8px 0 18px;padding:9px 15px;border:1px solid rgba(242,208,149,.65);border-radius:50px;background:rgba(7,40,34,.70);color:#ffe5ae;font:700 12px/1.5 Montserrat,Prompt,sans-serif;letter-spacing:.06em;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.ng-xmas-greeting::before{content:"✦";font-size:16px;color:#f3c76a}
+.ng-xmas-greeting::after{content:"✦";font-size:16px;color:#f3c76a}
+html.ng-xmas #home .hero-title span{color:#ffd583}
+.ng-xmas-wish{margin:12px 0 0;color:#fff0d0;font:500 14px/1.7 Prompt,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ng-xmas-lights{position:absolute;top:0;left:0;right:0;height:38px;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(245,215,153,.45) 27px 28px,transparent 28px 56px);mask-image:linear-gradient(to bottom,#000,transparent)}
+.ng-xmas-footer{margin-top:10px;color:#f4d6a2;font:700 12px/1.65 Montserrat,Prompt,sans-serif;letter-spacing:.06em}
+@media(max-width:900px){.ng-xmas-greeting{font-size:10px;letter-spacing:0;padding:7px 10px;margin:6px 0 10px}.ng-xmas-wish{font-size:12px}.ng-xmas-lights{height:20px}.ng-xmas-snow{display:none}html.ng-xmas .site-header .brand::after{width:14px;height:10px;right:-4px}}
+@media(prefers-reduced-motion:reduce){.ng-xmas-flake{animation:none;display:none}}
