@@ -48,3 +48,13 @@ html.ng-xmas #home::before{content:'';position:absolute;bottom:0;left:0;right:0;
 html.ng-xmas .ng-xmas-greeting{background:rgba(25,23,18,.85);border-color:#eac77b;box-shadow:0 0 12px #d4a24b33}
 html.ng-xmas .ng-xmas-flake{box-shadow:0 0 4px #fff8}
 @media(max-width:900px){html.ng-xmas .ng-xmas-gifts{display:none}html.ng-xmas .ng-xmas-corner{width:100px;height:70px}html.ng-xmas .site-header .brand::after{width:30px;height:25px;top:-10px;right:-8px}html.ng-xmas .ng-xmas-bank{top:-14px;height:16px}html.ng-xmas #home::before{height:22px}}
+
+/* V3.1: continuous ground snow, no repeated bitmap. Crop stray artwork edges. */
+html.ng-xmas #home::before{display:none}
+html.ng-xmas .ng-xmas-corner{clip-path:polygon(0 0,100% 0,100% 53%,45% 53%,45% 100%,0 100%)}
+html.ng-xmas .ng-xmas-gifts{clip-path:polygon(42% 0,100% 0,100% 100%,0 100%,0 58%,42% 58%);bottom:9px;z-index:3}
+html.ng-xmas .ng-xmas-lights ellipse{filter:drop-shadow(0 0 2px #ffdb88)}
+html.ng-xmas .ng-xmas-bank{inset:auto 0 0;height:64px;z-index:2;display:block;overflow:hidden;pointer-events:auto;cursor:grab;touch-action:pan-y}
+.ng-xmas-bank svg{display:block;width:100%;height:100%;pointer-events:none}
+.ng-xmas-bank:focus-visible{outline:2px solid #eac16a;outline-offset:-2px}
+@media(max-width:900px){html.ng-xmas .ng-xmas-bank{inset:auto 0 0;height:24px}}
